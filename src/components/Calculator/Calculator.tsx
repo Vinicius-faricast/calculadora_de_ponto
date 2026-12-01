@@ -1,21 +1,25 @@
-import { useEffect, useState } from "react"
+import { useState } from "react";
+import { convertTimeStringInNumber } from "./script";
 
 export const Calculator = () => {
     const [horaEntrada, setHoraEntrada] = useState('0')
     const [horaAlmoco, setHoraAlmoco] = useState('0')
     const [cargaHoraria, setCargaHoraria] = useState('0')
-    let horasTotal = 0;
-    let horasformatadas = <></>;
-
-    useEffect(() => {
-        horasformatadas = <div><p>{horasTotal}</p></div>
-    }, [horasTotal])
+    const [horasTotal, setHorasTotal] = useState(0)
 
     const calcularHoras = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        horasTotal = 1;
+        const [EHoras, EMinutos, AHoras, AMinutos, CHoras, CMinutos] = convertTimeStringInNumber(horaEntrada, horaAlmoco, cargaHoraria);
+        console.log(EHoras);
+        console.log(EMinutos);
+        console.log(AHoras);
+        console.log(AMinutos);
+        console.log(CHoras);
+        console.log(CMinutos);
+
+        setHorasTotal(horasTotal + 1);
     }
-    
+
     return (
         <>
             <h1>Calculadora de ponto</h1>
@@ -29,7 +33,7 @@ export const Calculator = () => {
                 <input type="time" name="cargaHoraria" id="cargaHoraria" required onChange={(e) => setCargaHoraria(e.target.value)}/>
                 <button>Enviar</button>
             </form>
-            {horasformatadas }
+            {horasTotal > 0 ? <p>{horasTotal}</p> : <></> }
         </>
     )
 }
