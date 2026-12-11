@@ -1,23 +1,26 @@
 import { useState } from "react";
-import { convertTimeStringInNumber } from "./script";
+import { calcHoursAndMinutesTotal, convertTimeStringInNumber } from "./script";
+import { Results} from "../Results/Results";
 
 export const Calculator = () => {
-    const [horaEntrada, setHoraEntrada] = useState('0')
-    const [horaAlmoco, setHoraAlmoco] = useState('0')
-    const [cargaHoraria, setCargaHoraria] = useState('0')
-    const [horasTotal, setHorasTotal] = useState(0)
+    const [horaEntrada, setHoraEntrada] = useState('0');
+    const [horaAlmoco, setHoraAlmoco] = useState('0');
+    const [cargaHoraria, setCargaHoraria] = useState('0');
+    const [horasTotal, setHorasTotal] = useState(0);
+    const [minutosTotal, setMinutosTotal] = useState(0);
+    const [horaExtraMaxima, setHoraExtraMaxima] = useState(0);
+    const [minutosHoraExtraMaxima, setMinutosHoraExtraMaxima] = useState(0);
 
     const calcularHoras = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         const [EHoras, EMinutos, AHoras, AMinutos, CHoras, CMinutos] = convertTimeStringInNumber(horaEntrada, horaAlmoco, cargaHoraria);
-        console.log(EHoras);
-        console.log(EMinutos);
-        console.log(AHoras);
-        console.log(AMinutos);
-        console.log(CHoras);
-        console.log(CMinutos);
 
-        setHorasTotal(horasTotal + 1);
+        const [horasTotal, minutosTotal, horaExtraMaxima, minutosHoraExtraMaxima] = calcHoursAndMinutesTotal(EHoras, EMinutos, AHoras, AMinutos, CHoras, CMinutos)
+        setHorasTotal(horasTotal);
+        setMinutosTotal(minutosTotal);
+        setHoraExtraMaxima(horaExtraMaxima);
+        setMinutosHoraExtraMaxima(minutosHoraExtraMaxima)
+
     }
 
     return (
@@ -33,7 +36,7 @@ export const Calculator = () => {
                 <input type="time" name="cargaHoraria" id="cargaHoraria" required onChange={(e) => setCargaHoraria(e.target.value)}/>
                 <button>Enviar</button>
             </form>
-            {horasTotal > 0 ? <p>{horasTotal}</p> : <></> }
+            {horasTotal > 0 && <Results horasTotal={horasTotal} minutosTotal={minutosTotal} horaExtraMaxima={horaExtraMaxima} minutosHoraExtraMaxima={minutosHoraExtraMaxima}/>}
         </>
     )
 }
