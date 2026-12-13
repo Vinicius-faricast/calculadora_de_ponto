@@ -1,4 +1,3 @@
-import type { ReactElement } from "react"
 
 export interface IResults {
     horasTotal: number;
@@ -11,7 +10,7 @@ export const Results = ({horasTotal, minutosTotal, horaExtraMaxima, minutosHoraE
     return(
         <>
             <div>
-                <h3>Horario de saida normal: {horasTotal}: {minutosTotal}</h3>
+                <h3>Horario de saida normal: {horasTotal < 10 ? `0${horasTotal}` : horasTotal} : {minutosTotal < 10 ? `0${minutosTotal}` : minutosTotal}</h3>
                 <h3>Horario de sair com 1h extra: {horaExtraMaxima}: {minutosHoraExtraMaxima}</h3>
             </div>
         </>

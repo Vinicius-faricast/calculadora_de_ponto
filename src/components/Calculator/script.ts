@@ -18,11 +18,13 @@ interface calcHoursAndMinutesTotalFn {
 export const calcHoursAndMinutesTotal: calcHoursAndMinutesTotalFn = (EHoras, EMinutos, AHoras, AMinutos, CHoras, CMinutos) => {
   let horasTotal = EHoras + AHoras + CHoras;
   let minutosTotal = EMinutos + AMinutos + CMinutos;
-
+  
   if (minutosTotal >= 60) {
-    horasTotal += (EMinutos + AMinutos + CMinutos) / 60;
+    horasTotal += Math.trunc(minutosTotal / 60);
+    console.log(horasTotal);
     minutosTotal = (EMinutos + AMinutos + CMinutos) % 60;
   }
+
 
   if (horasTotal > 24) {
     horasTotal = horasTotal - 24;
@@ -36,6 +38,9 @@ export const calcHoursAndMinutesTotal: calcHoursAndMinutesTotalFn = (EHoras, EMi
     minutosHoraExtraMaxima = minutosHoraExtraMaxima % 60;
   }
 
+  if (horaExtraMaxima > 24) {
+    horaExtraMaxima = horaExtraMaxima - 24;
+  }
 
   return [horasTotal, minutosTotal, horaExtraMaxima, minutosHoraExtraMaxima];
 }
