@@ -1,18 +1,27 @@
+import type { IResults } from "./types";
 
-export interface IResults {
-    horasTotal: number;
-    minutosTotal: number;
-    horaExtraMaxima: number;
-    minutosHoraExtraMaxima: number
-}
+import * as S from "./styles";
 
-export const Results = ({horasTotal, minutosTotal, horaExtraMaxima, minutosHoraExtraMaxima}  : IResults)  => {
-    return(
-        <>
-            <div>
-                <h3>Horario de saida normal: {horasTotal < 10 ? `0${horasTotal}` : horasTotal} : {minutosTotal < 10 ? `0${minutosTotal}` : minutosTotal}</h3>
-                <h3>Horario de sair com 1h extra: {horaExtraMaxima}: {minutosHoraExtraMaxima}</h3>
-            </div>
-        </>
+export const Results = ({ horasTotal, minutosTotal, horaExtraMaxima, minutosHoraExtraMaxima, extraCustom }: IResults) => {
+    const formatTime = (h: number, m: number) => `${h < 10 ? `0${h}` : h}:${m < 10 ? `0${m}` : m}`;
+
+    return (
+        <S.ResultsContainer>
+            <S.ResultTitle>Resultados</S.ResultTitle>
+            <S.ResultRow>
+                <S.ResultLabel>Saída normal</S.ResultLabel>
+                <S.ResultValueHighlight>{formatTime(horasTotal, minutosTotal)}</S.ResultValueHighlight>
+            </S.ResultRow>
+            <S.ResultRow>
+                <S.ResultLabel>Saída com 1h30 extra (máx.)</S.ResultLabel>
+                <S.ResultValueMax>{formatTime(horaExtraMaxima, minutosHoraExtraMaxima)}</S.ResultValueMax>
+            </S.ResultRow>
+            {extraCustom && (
+                <S.ResultRow>
+                    <S.ResultLabel>Saída com extra customizado</S.ResultLabel>
+                    <S.ResultValueCustom>{formatTime(extraCustom.horas, extraCustom.minutos)}</S.ResultValueCustom>
+                </S.ResultRow>
+            )}
+        </S.ResultsContainer>
     )
 }

@@ -21,20 +21,19 @@ export const calcHoursAndMinutesTotal: calcHoursAndMinutesTotalFn = (EHoras, EMi
   
   if (minutosTotal >= 60) {
     horasTotal += Math.trunc(minutosTotal / 60);
-    console.log(horasTotal);
-    minutosTotal = (EMinutos + AMinutos + CMinutos) % 60;
+    minutosTotal = minutosTotal % 60;
   }
-
 
   if (horasTotal > 24) {
     horasTotal = horasTotal - 24;
   }
 
+  // 1h30 extra = 90 minutos
   let horaExtraMaxima = horasTotal + 1;
-  let minutosHoraExtraMaxima = minutosTotal + 12;
+  let minutosHoraExtraMaxima = minutosTotal + 30;
 
   if (minutosHoraExtraMaxima >= 60) {
-    horaExtraMaxima += minutosHoraExtraMaxima / 60;
+    horaExtraMaxima += Math.trunc(minutosHoraExtraMaxima / 60);
     minutosHoraExtraMaxima = minutosHoraExtraMaxima % 60;
   }
 
@@ -43,4 +42,26 @@ export const calcHoursAndMinutesTotal: calcHoursAndMinutesTotalFn = (EHoras, EMi
   }
 
   return [horasTotal, minutosTotal, horaExtraMaxima, minutosHoraExtraMaxima];
+}
+
+// Nova função para calcular hora extra customizada
+export interface ExtraCustomResult {
+  horas: number;
+  minutos: number;
+}
+
+export const calcExtraCustom = (horasBase: number, minutosBase: number, extraMinutos: number): ExtraCustomResult => {
+  let horas = horasBase;
+  let minutos = minutosBase + extraMinutos;
+
+  if (minutos >= 60) {
+    horas += Math.trunc(minutos / 60);
+    minutos = minutos % 60;
+  }
+
+  if (horas > 24) {
+    horas = horas - 24;
+  }
+
+  return { horas, minutos };
 }
