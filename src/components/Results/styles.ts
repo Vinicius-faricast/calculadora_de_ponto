@@ -8,6 +8,10 @@ export const ResultsContainer = styled.div`
   border-radius: ${({ theme }) => theme.borderRadius.lg};
   box-shadow: ${({ theme }) => theme.shadows.md};
   animation: slideUp ${({ theme }) => theme.transitions.normal};
+  width: 100%;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
 
   @keyframes slideUp {
     from {
@@ -24,6 +28,7 @@ export const ResultsContainer = styled.div`
     padding: ${({ theme }) => theme.spacing.md};
     margin-top: ${({ theme }) => theme.spacing.lg};
     border-radius: ${({ theme }) => theme.borderRadius.md};
+    max-width: 100%;
   }
 `;
 

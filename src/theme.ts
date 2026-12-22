@@ -1,26 +1,26 @@
 export const theme = {
   colors: {
     // Dark blue palette
-    primary: '#1a237e',       // Deep blue
-    primaryLight: '#283593',  // Slightly lighter
-    primaryDark: '#0d1b5e',   // Darker
-    secondary: '#3949ab',     // Accent blue
-    accent: '#5c6bc0',        // Lighter accent
+    primary: '#511a7e',       // Deep blue
+    primaryLight: '#4d2893',  // Slightly lighter
+    primaryDark: '#370d5e',   // Darker
+    secondary: '#6a39ab',     // Accent blue
+    accent: '#7f6ef1',        // Lighter accent
     
     // Backgrounds
-    bgPrimary: '#0a1030',     // Main background - very dark blue
-    bgSecondary: '#121a4a',   // Card background
-    bgTertiary: '#1a237e',    // Input background
+    bgPrimary: '#242424',     // Main background - very dark blue
+    bgSecondary: '#292738',   // Card background
+    bgTertiary: '#363447',    // Input background
     
     // Text
     textPrimary: '#e8eaf6',   // Main text
-    textSecondary: '#9fa8da', // Secondary text
+    textSecondary: '#e1e1e6', // Secondary text
     textMuted: '#7986cb',     // Muted text
     textOnPrimary: '#ffffff', // Text on primary buttons
     
     // Borders
-    border: '#303f9f',
-    borderLight: '#3f51b5',
+    border: '#bd5ff3',
+    borderLight: '#e6c2fa',
     
     // Status
     success: '#2e7d32',
@@ -84,5 +84,11 @@ export const theme = {
     lg: '0 8px 24px rgba(0, 0, 0, 0.4)',
   },
 };
+
+    // - Dark: #242424 (36, 36, 36) - primary background
+    // - Secondary dark: #292738 (41, 39, 56) - card background  
+    // - Tertiary dark: #363447 (54, 52, 71) - input background
+    // - Light text: #e1e1e6 (225, 225, 230) - main text
+    // - Purple accent: #7f6ef1 and variants
 
 export type Theme = typeof theme;

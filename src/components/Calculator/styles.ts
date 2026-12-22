@@ -1,11 +1,22 @@
 import styled from 'styled-components';
 
 export const Container = styled.div`
-  min-height: 100vh;
+  min-height: fit-content;
+  width: 40vw;
+  
   display: flex;
   flex-direction: column;
+  margin: 4rem auto;
   padding: ${({ theme }) => theme.spacing.md};
   padding-bottom: ${({ theme }) => theme.spacing.xxl};
+  border-radius: ${({theme}) => theme.borderRadius.md};
+  /* border: 1px solid red; */
+  box-shadow: ${({theme}) => theme.shadows.md};
+  background: ${({theme}) => theme.colors.bgSecondary};
+
+  @media screen and (max-width: 800px){
+    width: 90vw;
+  }
 `;
 
 export const Header = styled.header`
