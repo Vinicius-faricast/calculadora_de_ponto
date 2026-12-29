@@ -10,7 +10,6 @@ export const Container = styled.div`
   padding: ${({ theme }) => theme.spacing.md};
   padding-bottom: ${({ theme }) => theme.spacing.xxl};
   border-radius: ${({theme}) => theme.borderRadius.md};
-  /* border: 1px solid red; */
   box-shadow: ${({theme}) => theme.shadows.md};
   background: ${({theme}) => theme.colors.bgSecondary};
 

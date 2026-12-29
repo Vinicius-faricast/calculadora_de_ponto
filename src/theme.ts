@@ -85,10 +85,4 @@ export const theme = {
   },
 };
 
-    // - Dark: #242424 (36, 36, 36) - primary background
-    // - Secondary dark: #292738 (41, 39, 56) - card background  
-    // - Tertiary dark: #363447 (54, 52, 71) - input background
-    // - Light text: #e1e1e6 (225, 225, 230) - main text
-    // - Purple accent: #7f6ef1 and variants
-
 export type Theme = typeof theme;
