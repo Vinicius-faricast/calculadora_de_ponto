@@ -1,14 +1,14 @@
 import { useState } from "react";
 import * as S from "./styles";
-import { calcExtraCustom, calcHoursAndMinutesTotal, convertTimeStringInNumber, type ExtraCustomResult } from "../Calculator/script";
+import { calcExtraCustomForIn, calcHoursAndMinutesTotalForIn, convertTimeStringInNumber, type ExtraCustomResult } from "../Calculator/script";
 import { Results } from "../Results/Results";
 
 export const Calculator_in = () => {
-        const [horaEntrada, setHoraEntrada] = useState('08:00');
+        const [horaEntrada, setHoraEntrada] = useState('20:00');
     const [almocoHoras, setAlmocoHoras] = useState('1');
     const [almocoMinutos, setAlmocoMinutos] = useState('0');
     const [cargaHoras, setCargaHoras] = useState('8');
-    const [cargaMinutos, setCargaMinutos] = useState('0');
+    const [cargaMinutos, setCargaMinutos] = useState('24');
     const [extraMinutos, setExtraMinutos] = useState('0');
     const [horasTotal, setHorasTotal] = useState(0);
     const [minutosTotal, setMinutosTotal] = useState(0);
@@ -22,7 +22,7 @@ export const Calculator_in = () => {
         const cargaHoraria = `${cargaHoras.padStart(2, '0')}:${cargaMinutos.padStart(2, '0')}`;
         const [EHoras, EMinutos, AHoras, AMinutos, CHoras, CMinutos] = convertTimeStringInNumber(horaEntrada, horaAlmoco, cargaHoraria);
 
-        const [horasTotal, minutosTotal, horaExtraMaxima, minutosHoraExtraMaxima] = calcHoursAndMinutesTotal(EHoras, EMinutos, AHoras, AMinutos, CHoras, CMinutos)
+        const [horasTotal, minutosTotal, horaExtraMaxima, minutosHoraExtraMaxima] = calcHoursAndMinutesTotalForIn(EHoras, EMinutos, AHoras, AMinutos, CHoras, CMinutos)
         setHorasTotal(horasTotal);
         setMinutosTotal(minutosTotal);
         setHoraExtraMaxima(horaExtraMaxima);
@@ -30,7 +30,7 @@ export const Calculator_in = () => {
 
         // Calcular hora extra customizada
         const extraMin = parseInt(extraMinutos) || 0;
-        const custom = calcExtraCustom(horasTotal, minutosTotal, extraMin);
+        const custom = calcExtraCustomForIn(horasTotal, minutosTotal, extraMin);
         setExtraCustom(custom);
     }
 
@@ -122,6 +122,7 @@ export const Calculator_in = () => {
                 horaExtraMaxima={horaExtraMaxima} 
                 minutosHoraExtraMaxima={minutosHoraExtraMaxima}
                 extraCustom={extraCustom}
+                MensagemEntrada={false}
             />}
         </>
     )

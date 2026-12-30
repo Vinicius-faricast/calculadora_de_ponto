@@ -4,11 +4,11 @@ import { calcExtraCustom, calcHoursAndMinutesTotal, convertTimeStringInNumber, t
 import { Results } from "../Results/Results";
 
 export const Calculator_out = () => {
-        const [horaEntrada, setHoraEntrada] = useState('08:00');
+    const [horaEntrada, setHoraEntrada] = useState('08:00');
     const [almocoHoras, setAlmocoHoras] = useState('1');
     const [almocoMinutos, setAlmocoMinutos] = useState('0');
     const [cargaHoras, setCargaHoras] = useState('8');
-    const [cargaMinutos, setCargaMinutos] = useState('0');
+    const [cargaMinutos, setCargaMinutos] = useState('24');
     const [extraMinutos, setExtraMinutos] = useState('0');
     const [horasTotal, setHorasTotal] = useState(0);
     const [minutosTotal, setMinutosTotal] = useState(0);
@@ -122,6 +122,7 @@ export const Calculator_out = () => {
                 horaExtraMaxima={horaExtraMaxima} 
                 minutosHoraExtraMaxima={minutosHoraExtraMaxima}
                 extraCustom={extraCustom}
+                MensagemEntrada={true}
             />}
         </>
     )

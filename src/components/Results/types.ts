@@ -4,4 +4,5 @@ export interface IResults {
     horaExtraMaxima: number;
     minutosHoraExtraMaxima: number;
     extraCustom: { horas: number; minutos: number } | null;
+    MensagemEntrada: boolean;
 }
