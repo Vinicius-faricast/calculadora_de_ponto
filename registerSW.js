@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/calculadora_de_ponto/sw.js', { scope: '/calculadora_de_ponto/' })})}
