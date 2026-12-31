@@ -11,7 +11,7 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },
-  "homepage": "https://SEU_USUARIO.github.io/calculadora-de-ponto/",
+  "homepage": "https://vinicius-faricast.github.io/calculadora_de_ponto/",
   "dependencies": {
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

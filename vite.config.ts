@@ -18,8 +18,9 @@ export default defineConfig({
         description: 'Calculadora para informar o horário de entrada ou saída de ponto',
         theme_color: '#ffffff',
         background_color: '#ffffff',
-        display: 'standalone', // Faz abrir sem a barra de endereço do navegador
-        start_url: '/',
+        display: 'standalone', 
+        scope: repoName,// Faz abrir sem a barra de endereço do navegador
+        start_url: repoName,
         icons: [
           {
             src: 'pwa-192x192.png',
